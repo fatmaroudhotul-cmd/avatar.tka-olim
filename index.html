@@ -16,6 +16,7 @@
             --text-muted: #94a3b8;
             --border-color: #1e293b;
             --accent-red: #ff3366;
+            --accent-green: #10b981;
             --transition: all 0.3s ease;
         }
 
@@ -150,7 +151,7 @@
             display: flex;
             justify-content: center;
             margin: -25px auto 40px;
-            max-width: 1000px;
+            max-width: 1100px;
             padding: 0 20px;
         }
 
@@ -170,9 +171,9 @@
         .nav-link {
             text-decoration: none;
             color: var(--text-muted);
-            padding: 10px 20px;
+            padding: 10px 18px;
             font-weight: 600;
-            font-size: 0.95rem;
+            font-size: 0.9rem;
             transition: var(--transition);
             display: flex;
             align-items: center;
@@ -266,6 +267,86 @@
         .card:hover {
             border-color: rgba(0, 229, 255, 0.3);
             box-shadow: 0 10px 40px rgba(0, 229, 255, 0.1);
+        }
+
+        /* ===== SIMULASI SECTION ===== */
+        .simulasi-card {
+            background: linear-gradient(135deg, rgba(13, 19, 31, 0.9) 0%, rgba(0, 229, 255, 0.1) 100%);
+            border: 2px solid var(--primary-cyan);
+            border-radius: 10px;
+            padding: 40px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 0 30px rgba(0, 229, 255, 0.15);
+        }
+
+        .simulasi-card::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(0, 229, 255, 0.1) 0%, transparent 70%);
+            animation: rotate 10s linear infinite;
+            pointer-events: none;
+        }
+
+        @keyframes rotate {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+
+        .simulasi-icon {
+            font-size: 3rem;
+            margin-bottom: 15px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .simulasi-card h3 {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 1.8rem;
+            color: var(--primary-cyan);
+            margin-bottom: 10px;
+            position: relative;
+            z-index: 1;
+            text-shadow: 0 0 10px var(--primary-glow);
+        }
+
+        .simulasi-date {
+            font-size: 1.4rem;
+            font-weight: 700;
+            color: var(--text-main);
+            margin-bottom: 5px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .simulasi-time {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 2rem;
+            font-weight: 800;
+            color: white;
+            margin-bottom: 20px;
+            position: relative;
+            z-index: 1;
+            background: rgba(0, 229, 255, 0.2);
+            display: inline-block;
+            padding: 10px 30px;
+            border-radius: 5px;
+            border: 1px solid var(--primary-cyan);
+            box-shadow: 0 0 15px var(--primary-glow);
+        }
+
+        .simulasi-desc {
+            color: var(--text-muted);
+            font-size: 1.1rem;
+            max-width: 600px;
+            margin: 0 auto;
+            position: relative;
+            z-index: 1;
         }
 
         /* ===== GRID ===== */
@@ -504,7 +585,7 @@
             box-shadow: 0 0 10px var(--primary-cyan);
         }
 
-        .jadwal-card.tka::before { background: #10b981; box-shadow: 0 0 10px #10b981; }
+        .jadwal-card.tka::before { background: var(--accent-green); box-shadow: 0 0 10px var(--accent-green); }
 
         .jadwal-card:hover {
             transform: translateY(-5px);
@@ -534,7 +615,7 @@
         }
 
         .jadwal-card.tka .jadwal-time {
-            color: #10b981;
+            color: var(--accent-green);
             text-shadow: 0 0 10px rgba(16, 185, 129, 0.3);
         }
 
@@ -678,8 +759,10 @@
             .avatar-logo::after { right: -30px; }
             
             .card { padding: 25px; }
+            .simulasi-card { padding: 25px; }
+            .simulasi-time { font-size: 1.5rem; }
             .section-header h2 { font-size: 1.5rem; }
-            .nav-link { padding: 8px 12px; font-size: 0.8rem; }
+            .nav-link { padding: 8px 12px; font-size: 0.75rem; }
             .pdf-container { height: 500px; }
             .grid-2, .jadwal-grid { grid-template-columns: 1fr; }
             .rules-list li { padding: 15px; gap: 12px; }
@@ -688,11 +771,13 @@
 
         @media (max-width: 480px) {
             .nav-inner { padding: 5px; gap: 3px; }
-            .nav-link { padding: 6px 8px; font-size: 0.75rem; }
+            .nav-link { padding: 6px 8px; font-size: 0.7rem; }
             .nav-link span.nav-emoji { display: none; }
             .pdf-container { height: 400px; }
             .jadwal-card .jadwal-time { font-size: 1.4rem; }
             .avatar-logo { font-size: 2rem; }
+            .simulasi-date { font-size: 1.1rem; }
+            .simulasi-time { font-size: 1.2rem; padding: 8px 15px; }
         }
     </style>
 </head>
@@ -709,7 +794,7 @@
             <div class="subtitle">ABBS Visionary Tech and Quranic Fair</div>
             <div class="organizer">Diselenggarakan oleh <strong>SMP ABBS Surakarta</strong> & <strong>Genza Education</strong></div>
             <br>
-            <div class="badge">Tahun Ajaran 2026/2027</div>
+            <div class="badge">Tahun Ajaran 2025/2026</div>
         </div>
     </header>
 
@@ -718,6 +803,9 @@
         <div class="nav-inner">
             <a href="#mekanisme" class="nav-link active" onclick="setActive(this)">
                 <span class="nav-emoji">📹</span> Mekanisme
+            </a>
+            <a href="#simulasi" class="nav-link" onclick="setActive(this)">
+                <span class="nav-emoji">🧪</span> Simulasi
             </a>
             <a href="#jadwal" class="nav-link" onclick="setActive(this)">
                 <span class="nav-emoji">📅</span> Jadwal
@@ -775,7 +863,28 @@
             </div>
         </section>
 
-        <!-- ===== SECTION 2: JADWAL PELAKSANAAN ===== -->
+        <!-- ===== SECTION 2: SIMULASI MANDIRI ===== -->
+        <section id="simulasi">
+            <div class="section-header">
+                <h2><span>//</span> Simulasi Mandiri</h2>
+                <p>Uji coba sistem sebelum pelaksanaan ujian sesungguhnya.</p>
+            </div>
+
+            <div class="card" style="padding: 0; border: none; background: transparent; box-shadow: none;">
+                <div class="simulasi-card">
+                    <div class="simulasi-icon">🧪</div>
+                    <h3>SIMULASI MANDIRI</h3>
+                    <div class="simulasi-date">Kamis, 3 Desember 2026</div>
+                    <div class="simulasi-time">07.00 - 23.59 WIB</div>
+                    <p class="simulasi-desc">
+                        Simulasi ini ditujukan agar peserta memahami dan terbiasa dengan website ujian. 
+                        Pastikan Anda memanfaatkan waktu simulasi dengan sebaik-baiknya.
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===== SECTION 3: JADWAL PELAKSANAAN ===== -->
         <section id="jadwal">
             <div class="section-header">
                 <h2><span>//</span> Jadwal Pelaksanaan</h2>
@@ -817,7 +926,7 @@
             </div>
         </section>
 
-        <!-- ===== SECTION 3: KETENTUAN SOAL ===== -->
+        <!-- ===== SECTION 4: KETENTUAN SOAL ===== -->
         <section id="ketentuan-soal">
             <div class="section-header">
                 <h2><span>//</span> Ketentuan Soal</h2>
@@ -887,7 +996,7 @@
             </div>
         </section>
 
-        <!-- ===== SECTION 4: TATA TERTIB ===== -->
+        <!-- ===== SECTION 5: TATA TERTIB ===== -->
         <section id="tata-tertib">
             <div class="section-header">
                 <h2><span>//</span> Tata Tertib Tes</h2>
@@ -945,7 +1054,7 @@
             </div>
         </section>
 
-        <!-- ===== SECTION 5: TUTORIAL LOGIN ===== -->
+        <!-- ===== SECTION 6: TUTORIAL LOGIN ===== -->
         <section id="tutorial">
             <div class="section-header">
                 <h2><span>//</span> Tutorial Login & Pengerjaan</h2>
