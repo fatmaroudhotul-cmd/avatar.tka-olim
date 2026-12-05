@@ -151,7 +151,7 @@
             display: flex;
             justify-content: center;
             margin: -25px auto 40px;
-            max-width: 1100px;
+            max-width: 1200px;
             padding: 0 20px;
         }
 
@@ -171,9 +171,9 @@
         .nav-link {
             text-decoration: none;
             color: var(--text-muted);
-            padding: 10px 18px;
+            padding: 10px 15px;
             font-weight: 600;
-            font-size: 0.9rem;
+            font-size: 0.85rem;
             transition: var(--transition);
             display: flex;
             align-items: center;
@@ -416,6 +416,82 @@
             left: 0;
             color: var(--primary-cyan);
             font-family: 'Orbitron', sans-serif;
+        }
+
+        /* ===== MATERI SECTION ===== */
+        .materi-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 25px;
+        }
+
+        .materi-card {
+            background: rgba(5, 8, 15, 0.6);
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            padding: 25px;
+            transition: var(--transition);
+            position: relative;
+        }
+
+        .materi-card:hover {
+            background: var(--bg-panel-hover);
+            border-color: var(--primary-cyan);
+            box-shadow: 0 0 20px rgba(0, 229, 255, 0.1);
+        }
+
+        .materi-card .materi-header {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 20px;
+            border-bottom: 1px solid var(--border-color);
+            padding-bottom: 15px;
+        }
+
+        .materi-card .materi-icon {
+            font-size: 1.8rem;
+            background: rgba(0, 229, 255, 0.1);
+            width: 50px;
+            height: 50px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 8px;
+            border: 1px solid var(--primary-cyan);
+        }
+
+        .materi-card h3 {
+            color: var(--text-main);
+            font-family: 'Orbitron', sans-serif;
+            font-size: 1.1rem;
+            margin: 0;
+        }
+
+        .materi-card ul {
+            list-style: none;
+            padding: 0;
+        }
+
+        .materi-card ul li {
+            color: var(--text-muted);
+            padding: 8px 0 8px 20px;
+            position: relative;
+            font-size: 0.95rem;
+            border-bottom: 1px dashed rgba(255,255,255,0.05);
+        }
+
+        .materi-card ul li:last-child {
+            border-bottom: none;
+        }
+
+        .materi-card ul li::before {
+            content: '■';
+            position: absolute;
+            left: 0;
+            color: var(--primary-cyan);
+            font-size: 0.6rem;
+            top: 12px;
         }
 
         /* ===== ALERT BOX ===== */
@@ -762,7 +838,7 @@
             .simulasi-card { padding: 25px; }
             .simulasi-time { font-size: 1.5rem; }
             .section-header h2 { font-size: 1.5rem; }
-            .nav-link { padding: 8px 12px; font-size: 0.75rem; }
+            .nav-link { padding: 8px 10px; font-size: 0.7rem; }
             .pdf-container { height: 500px; }
             .grid-2, .jadwal-grid { grid-template-columns: 1fr; }
             .rules-list li { padding: 15px; gap: 12px; }
@@ -771,7 +847,7 @@
 
         @media (max-width: 480px) {
             .nav-inner { padding: 5px; gap: 3px; }
-            .nav-link { padding: 6px 8px; font-size: 0.7rem; }
+            .nav-link { padding: 6px 8px; font-size: 0.65rem; }
             .nav-link span.nav-emoji { display: none; }
             .pdf-container { height: 400px; }
             .jadwal-card .jadwal-time { font-size: 1.4rem; }
@@ -811,7 +887,10 @@
                 <span class="nav-emoji">📅</span> Jadwal
             </a>
             <a href="#ketentuan-soal" class="nav-link" onclick="setActive(this)">
-                <span class="nav-emoji">📝</span> Ketentuan Soal
+                <span class="nav-emoji">📝</span> Ketentuan
+            </a>
+            <a href="#materi" class="nav-link" onclick="setActive(this)">
+                <span class="nav-emoji">📚</span> Materi
             </a>
             <a href="#tata-tertib" class="nav-link" onclick="setActive(this)">
                 <span class="nav-emoji">⚠️</span> Tata Tertib
@@ -875,7 +954,7 @@
                     <div class="simulasi-icon">🧪</div>
                     <h3>SIMULASI MANDIRI</h3>
                     <div class="simulasi-date">Kamis, 3 Desember 2026</div>
-                    <div class="simulasi-time">07.00 - 16.00 WIB</div>
+                    <div class="simulasi-time">07.00 - 23.59 WIB</div>
                     <p class="simulasi-desc">
                         Simulasi ini ditujukan agar peserta memahami dan terbiasa dengan website ujian. 
                         Pastikan Anda memanfaatkan waktu simulasi dengan sebaik-baiknya.
@@ -996,7 +1075,88 @@
             </div>
         </section>
 
-        <!-- ===== SECTION 5: TATA TERTIB ===== -->
+        <!-- ===== SECTION 5: MATERI OLIMPIADE ===== -->
+        <section id="materi">
+            <div class="section-header">
+                <h2><span>//</span> Materi Olimpiade</h2>
+                <p>Kisi-kisi materi yang akan diujikan dalam Olimpiade Sains SD.</p>
+            </div>
+
+            <div class="card">
+                <div class="materi-grid">
+                    <!-- Matematika SD -->
+                    <div class="materi-card">
+                        <div class="materi-header">
+                            <div class="materi-icon">📐</div>
+                            <h3>Matematika SD</h3>
+                        </div>
+                        <ul>
+                            <li>Bilangan</li>
+                            <li>Aritmatika</li>
+                            <li>Geometri</li>
+                            <li>Statistika Data dan Pengukuran</li>
+                            <li>Kombinatorik</li>
+                        </ul>
+                    </div>
+
+                    <!-- IPA SD -->
+                    <div class="materi-card">
+                        <div class="materi-header">
+                            <div class="materi-icon">🔬</div>
+                            <h3>IPA SD</h3>
+                        </div>
+                        <ul>
+                            <li>Keterampilan dan Metode Ilmiah</li>
+                            <li>Keanekaragaman hayati dan pengklasifikasian makhluk hidup</li>
+                            <li>Proses dan mekanisme yang terjadi pada makhluk hidup</li>
+                            <li>Ekologi, lingkungan, dan pelestarian sumber daya alam</li>
+                            <li>Isu kesehatan, lingkungan, dan teknologi</li>
+                            <li>Mekanika</li>
+                            <li>Wujud benda</li>
+                            <li>Listrik dan Magnet</li>
+                            <li>Gelombang dan Optik</li>
+                            <li>Suhu dan Kalor</li>
+                            <li>Bentuk energi dan perubahannya</li>
+                            <li>Bumi, Tata Surya dan Antariksa</li>
+                        </ul>
+                    </div>
+
+                    <!-- IPS SD -->
+                    <div class="materi-card">
+                        <div class="materi-header">
+                            <div class="materi-icon">🌍</div>
+                            <h3>IPS SD</h3>
+                        </div>
+                        <ul>
+                            <li>Letak astronomis, geografis, dan maritim Indonesia</li>
+                            <li>Kenampakan alam daratan dan perairan</li>
+                            <li>Nama dan peran laut Indonesia</li>
+                            <li>Iklim tropis dan muson</li>
+                            <li>Persebaran flora & fauna (Garis Wallace & Weber)</li>
+                            <li>Urbanisasi dan kependudukan</li>
+                            <li>Bencana alam dan mitigasi</li>
+                            <li>Sumber daya alam dan pelestariannya</li>
+                            <li>Pemekaran wilayah & otonomi daerah</li>
+                            <li>Kebutuhan, kelangkaan, dan skala prioritas</li>
+                            <li>Kegiatan ekonomi (produksi, distribusi, konsumsi)</li>
+                            <li>Nilai guna barang dan jasa</li>
+                            <li>Uang dan lembaga keuangan (bank)</li>
+                            <li>BUMN dan badan usaha</li>
+                            <li>Globalisasi ekonomi & pola konsumsi</li>
+                            <li>Nilai dan norma sosial</li>
+                            <li>Lembaga sosial dan perannya</li>
+                            <li>Interaksi sosial asosiatif & disosiatif</li>
+                            <li>Keberagaman sosial budaya</li>
+                            <li>Sosialisasi dalam keluarga</li>
+                            <li>Literasi digital & dampak teknologi</li>
+                            <li>Peristiwa sekitar Proklamasi Kemerdekaan</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===== SECTION 6: TATA TERTIB ===== -->
         <section id="tata-tertib">
             <div class="section-header">
                 <h2><span>//</span> Tata Tertib Tes</h2>
@@ -1054,7 +1214,7 @@
             </div>
         </section>
 
-        <!-- ===== SECTION 6: TUTORIAL LOGIN ===== -->
+        <!-- ===== SECTION 7: TUTORIAL LOGIN ===== -->
         <section id="tutorial">
             <div class="section-header">
                 <h2><span>//</span> Tutorial Login & Pengerjaan</h2>
