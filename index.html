@@ -17,6 +17,7 @@
             --border-color: #1e293b;
             --accent-red: #ff3366;
             --accent-green: #10b981;
+            --accent-yellow: #fbbf24;
             --transition: all 0.3s ease;
         }
 
@@ -535,6 +536,126 @@
             font-size: 0.95rem;
         }
 
+        /* ===== WARNING SECTION (NEW) ===== */
+        .warning-box {
+            background: rgba(255, 51, 102, 0.05);
+            border: 2px solid var(--accent-red);
+            border-radius: 12px;
+            padding: 30px;
+            margin-bottom: 40px;
+            position: relative;
+            box-shadow: 0 0 20px rgba(255, 51, 102, 0.15);
+        }
+
+        .warning-header {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 20px;
+            border-bottom: 1px solid rgba(255, 51, 102, 0.3);
+            padding-bottom: 15px;
+        }
+
+        .warning-header h3 {
+            color: var(--accent-red);
+            font-family: 'Orbitron', sans-serif;
+            font-size: 1.3rem;
+            margin: 0;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .warning-header .warning-icon {
+            font-size: 2rem;
+            animation: pulse 1.5s infinite;
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(1); opacity: 1; }
+            50% { transform: scale(1.1); opacity: 0.7; }
+            100% { transform: scale(1); opacity: 1; }
+        }
+
+        .warning-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 30px;
+        }
+
+        .warning-list h4, .warning-safety h4 {
+            color: var(--text-main);
+            margin-bottom: 15px;
+            font-size: 1.05rem;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .warning-list ul {
+            list-style: none;
+            padding: 0;
+        }
+
+        .warning-list ul li {
+            color: var(--text-muted);
+            padding: 8px 0 8px 25px;
+            position: relative;
+            font-size: 0.95rem;
+            border-bottom: 1px dashed rgba(255, 51, 102, 0.2);
+        }
+
+        .warning-list ul li::before {
+            content: '✕';
+            position: absolute;
+            left: 0;
+            color: var(--accent-red);
+            font-weight: bold;
+        }
+
+        .warning-safety {
+            background: rgba(16, 185, 129, 0.05);
+            border: 1px solid rgba(16, 185, 129, 0.3);
+            border-radius: 8px;
+            padding: 20px;
+        }
+
+        .warning-safety h4 {
+            color: var(--accent-green);
+        }
+
+        .warning-safety ul {
+            list-style: none;
+            padding: 0;
+        }
+
+        .warning-safety ul li {
+            color: var(--text-muted);
+            padding: 8px 0 8px 25px;
+            position: relative;
+            font-size: 0.95rem;
+        }
+
+        .warning-safety ul li::before {
+            content: '✓';
+            position: absolute;
+            left: 0;
+            color: var(--accent-green);
+            font-weight: bold;
+        }
+
+        .warning-footer {
+            margin-top: 25px;
+            padding-top: 20px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            text-align: center;
+            color: var(--text-muted);
+            font-size: 0.95rem;
+        }
+
+        .warning-footer strong {
+            color: var(--accent-red);
+        }
+
         /* ===== RULES LIST ===== */
         .rules-list {
             list-style: none;
@@ -840,7 +961,7 @@
             .section-header h2 { font-size: 1.5rem; }
             .nav-link { padding: 8px 10px; font-size: 0.7rem; }
             .pdf-container { height: 500px; }
-            .grid-2, .jadwal-grid { grid-template-columns: 1fr; }
+            .grid-2, .jadwal-grid, .warning-content { grid-template-columns: 1fr; }
             .rules-list li { padding: 15px; gap: 12px; }
             table th, table td { padding: 10px 12px; font-size: 0.85rem; }
         }
@@ -854,6 +975,7 @@
             .avatar-logo { font-size: 2rem; }
             .simulasi-date { font-size: 1.1rem; }
             .simulasi-time { font-size: 1.2rem; padding: 8px 15px; }
+            .warning-box { padding: 20px; }
         }
     </style>
 </head>
@@ -1161,6 +1283,35 @@
             <div class="section-header">
                 <h2><span>//</span> Tata Tertib Tes</h2>
                 <p>Aturan wajib yang harus dipatuhi oleh seluruh peserta selama ujian berlangsung.</p>
+            </div>
+
+            <!-- NEW WARNING BOX -->
+            <div class="warning-box">
+                <div class="warning-header">
+                    <span class="warning-icon">⚠️</span>
+                    <h3>PENTING! HAL-HAL YANG MENYEBABKAN AKUN TERKUNCI</h3>
+                </div>
+                <div class="warning-content">
+                    <div class="warning-list">
+                        <h4>Akun dapat terkunci apabila:</h4>
+                        <ul>
+                            <li>Membuka aplikasi lain saat mengerjakan tes.</li>
+                            <li>Membuka atau berpindah ke tab/browser lain.</li>
+                            <li>Layar HP, laptop, atau tablet mati secara otomatis saat pengerjaan tes.</li>
+                        </ul>
+                    </div>
+                    <div class="warning-safety">
+                        <h4>Agar akun tetap aman:</h4>
+                        <ul>
+                            <li>Jangan membuka aplikasi atau tab lain selama tes.</li>
+                            <li>Atur screen timeout/waktu tunggu layar minimal 10 menit sebelum tes dimulai.</li>
+                            <li>Pastikan baterai cukup dan internet stabil.</li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="warning-footer">
+                    Jika akun terkunci, segera laporkan kepada <strong>pengawas</strong> untuk dibantu membuka kembali akses pengerjaan tes.
+                </div>
             </div>
 
             <div class="card">
