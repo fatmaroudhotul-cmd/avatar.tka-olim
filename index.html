@@ -172,9 +172,9 @@
         .nav-link {
             text-decoration: none;
             color: var(--text-muted);
-            padding: 10px 15px;
+            padding: 10px 12px;
             font-weight: 600;
-            font-size: 0.85rem;
+            font-size: 0.8rem;
             transition: var(--transition);
             display: flex;
             align-items: center;
@@ -268,6 +268,195 @@
         .card:hover {
             border-color: rgba(0, 229, 255, 0.3);
             box-shadow: 0 10px 40px rgba(0, 229, 255, 0.1);
+        }
+
+        /* ===== PENGUMUMAN SECTION (NEW) ===== */
+        .pengumuman-card {
+            background: linear-gradient(135deg, rgba(13, 19, 31, 0.9) 0%, rgba(0, 229, 255, 0.05) 100%);
+            border: 2px solid var(--primary-cyan);
+            border-radius: 10px;
+            padding: 40px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 0 30px rgba(0, 229, 255, 0.15);
+            margin-bottom: 30px;
+        }
+
+        .pengumuman-icon {
+            font-size: 3rem;
+            margin-bottom: 15px;
+            color: var(--primary-cyan);
+            animation: bounce 2s infinite;
+        }
+
+        @keyframes bounce {
+            0%, 20%, 50%, 80%, 100% { transform: translateY(0); }
+            40% { transform: translateY(-10px); }
+            60% { transform: translateY(-5px); }
+        }
+
+        .pengumuman-card h3 {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 1.8rem;
+            color: var(--primary-cyan);
+            margin-bottom: 10px;
+            text-shadow: 0 0 10px var(--primary-glow);
+        }
+
+        .pengumuman-card p {
+            color: var(--text-muted);
+            font-size: 1.1rem;
+            margin-bottom: 30px;
+        }
+
+        .search-box {
+            display: flex;
+            max-width: 600px;
+            margin: 0 auto;
+            gap: 10px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .search-input {
+            flex: 1;
+            padding: 15px 20px;
+            background: rgba(5, 8, 15, 0.8);
+            border: 1px solid var(--border-color);
+            border-radius: 5px;
+            color: var(--text-main);
+            font-family: 'Rajdhani', sans-serif;
+            font-size: 1.1rem;
+            outline: none;
+            transition: var(--transition);
+        }
+
+        .search-input:focus {
+            border-color: var(--primary-cyan);
+            box-shadow: 0 0 15px rgba(0, 229, 255, 0.2);
+        }
+
+        .search-input::placeholder {
+            color: var(--text-muted);
+        }
+
+        .search-btn {
+            padding: 15px 30px;
+            background: var(--primary-cyan);
+            color: var(--bg-dark);
+            border: none;
+            border-radius: 5px;
+            font-family: 'Orbitron', sans-serif;
+            font-weight: 700;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: var(--transition);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            box-shadow: 0 0 15px var(--primary-glow);
+        }
+
+        .search-btn:hover {
+            background: white;
+            transform: translateY(-2px);
+            box-shadow: 0 0 25px var(--primary-cyan);
+        }
+
+        .result-container {
+            margin-top: 30px;
+            display: none;
+            animation: fadeIn 0.5s ease;
+        }
+
+        .result-card {
+            background: rgba(5, 8, 15, 0.8);
+            border: 1px solid var(--accent-green);
+            border-radius: 8px;
+            padding: 30px;
+            text-align: left;
+            box-shadow: 0 0 20px rgba(16, 185, 129, 0.2);
+        }
+
+        .result-header {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 20px;
+            border-bottom: 1px solid rgba(16, 185, 129, 0.3);
+            padding-bottom: 15px;
+        }
+
+        .result-header .icon {
+            font-size: 2rem;
+            color: var(--accent-green);
+        }
+
+        .result-header h4 {
+            font-family: 'Orbitron', sans-serif;
+            color: var(--accent-green);
+            font-size: 1.3rem;
+            margin: 0;
+        }
+
+        .result-detail {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        .result-detail p {
+            color: var(--text-main);
+            font-size: 1.1rem;
+            margin: 0;
+        }
+
+        .result-detail p strong {
+            color: var(--text-muted);
+            font-weight: 400;
+        }
+
+        .download-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            padding: 12px 25px;
+            background: var(--accent-green);
+            color: var(--bg-dark);
+            text-decoration: none;
+            font-family: 'Orbitron', sans-serif;
+            font-weight: 700;
+            border-radius: 5px;
+            transition: var(--transition);
+            box-shadow: 0 0 15px rgba(16, 185, 129, 0.3);
+        }
+
+        .download-btn:hover {
+            background: white;
+            transform: translateY(-2px);
+            box-shadow: 0 0 25px rgba(16, 185, 129, 0.5);
+        }
+
+        .error-message {
+            display: none;
+            background: rgba(255, 51, 102, 0.1);
+            border: 1px solid var(--accent-red);
+            border-radius: 8px;
+            padding: 20px;
+            margin-top: 20px;
+            color: var(--accent-red);
+            font-weight: 600;
+            text-align: center;
+            animation: shake 0.5s ease;
+        }
+
+        @keyframes shake {
+            0%, 100% { transform: translateX(0); }
+            25% { transform: translateX(-10px); }
+            75% { transform: translateX(10px); }
         }
 
         /* ===== SIMULASI SECTION ===== */
@@ -536,7 +725,7 @@
             font-size: 0.95rem;
         }
 
-        /* ===== WARNING SECTION (NEW) ===== */
+        /* ===== WARNING SECTION ===== */
         .warning-box {
             background: rgba(255, 51, 102, 0.05);
             border: 2px solid var(--accent-red);
@@ -956,7 +1145,7 @@
             .avatar-logo::after { right: -30px; }
             
             .card { padding: 25px; }
-            .simulasi-card { padding: 25px; }
+            .simulasi-card, .pengumuman-card { padding: 25px; }
             .simulasi-time { font-size: 1.5rem; }
             .section-header h2 { font-size: 1.5rem; }
             .nav-link { padding: 8px 10px; font-size: 0.7rem; }
@@ -964,6 +1153,8 @@
             .grid-2, .jadwal-grid, .warning-content { grid-template-columns: 1fr; }
             .rules-list li { padding: 15px; gap: 12px; }
             table th, table td { padding: 10px 12px; font-size: 0.85rem; }
+            .search-box { flex-direction: column; }
+            .result-detail { flex-direction: column; align-items: flex-start; }
         }
 
         @media (max-width: 480px) {
@@ -999,7 +1190,10 @@
     <!-- ===== NAVIGATION ===== -->
     <nav class="navbar">
         <div class="nav-inner">
-            <a href="#mekanisme" class="nav-link active" onclick="setActive(this)">
+            <a href="#pengumuman" class="nav-link active" onclick="setActive(this)" style="color: var(--accent-yellow); border: 1px solid var(--accent-yellow);">
+                <span class="nav-emoji">📢</span> Pengumuman
+            </a>
+            <a href="#mekanisme" class="nav-link" onclick="setActive(this)">
                 <span class="nav-emoji">📹</span> Mekanisme
             </a>
             <a href="#simulasi" class="nav-link" onclick="setActive(this)">
@@ -1025,6 +1219,48 @@
 
     <!-- ===== MAIN CONTENT ===== -->
     <div class="container">
+
+        <!-- ===== SECTION 0: PENGUMUMAN HASIL (NEW) ===== -->
+        <section id="pengumuman">
+            <div class="section-header">
+                <h2><span>//</span> Pengumuman Hasil</h2>
+                <p>Masukkan nama lengkap Anda untuk melihat dan mengunduh hasil ujian.</p>
+            </div>
+
+            <div class="pengumuman-card">
+                <div class="pengumuman-icon">📢</div>
+                <h3>HASIL UJIAN AVATAR</h3>
+                <p>Silakan masukkan nama lengkap sesuai data pendaftaran.</p>
+                
+                <div class="search-box">
+                    <input type="text" id="searchName" class="search-input" placeholder="Ketik Nama Lengkap Anda..." autocomplete="off">
+                    <button class="search-btn" onclick="cariHasil()">
+                        🔍 Cari
+                    </button>
+                </div>
+
+                <!-- Hasil Pencarian -->
+                <div id="resultContainer" class="result-container">
+                    <div class="result-card">
+                        <div class="result-header">
+                            <span class="icon">✅</span>
+                            <h4>Hasil Ditemukan</h4>
+                        </div>
+                        <div class="result-detail">
+                            <p><strong>Nama:</strong> <span id="resultName"></span></p>
+                            <a href="#" id="downloadLink" class="download-btn" target="_blank" rel="noopener">
+                                ⬇️ Download Hasil
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Pesan Error -->
+                <div id="errorMessage" class="error-message">
+                    ❌ Nama tidak ditemukan. Pastikan Anda mengetik nama lengkap dengan benar.
+                </div>
+            </div>
+        </section>
 
         <!-- ===== SECTION 1: MEKANISME PELAKSANAAN ===== -->
         <section id="mekanisme">
@@ -1285,7 +1521,7 @@
                 <p>Aturan wajib yang harus dipatuhi oleh seluruh peserta selama ujian berlangsung.</p>
             </div>
 
-            <!-- NEW WARNING BOX -->
+            <!-- WARNING BOX -->
             <div class="warning-box">
                 <div class="warning-header">
                     <span class="warning-icon">⚠️</span>
@@ -1334,7 +1570,7 @@
                         <span class="rule-icon">📸</span>
                         <div class="rule-text">
                             <strong>Protokol Kamera Ganda</strong>
-                            <p>Menggunakan 2 device, 1 untuk pengerjaan dan 1 untuk kamera pengawasan wajib dalam kondisi aktif sepanjang durasi pengerjaan berlangsung. Tidak diperkenankan mematikan kamera tanpa izin pengawas.</p>
+                            <p>Kedua kamera wajib dalam kondisi aktif sepanjang durasi pengerjaan berlangsung. Tidak diperkenankan mematikan kamera tanpa izin pengawas.</p>
                         </div>
                     </li>
                     <li>
@@ -1424,6 +1660,78 @@
     <button class="back-to-top" id="backToTop" onclick="window.scrollTo({top: 0, behavior: 'smooth'})" aria-label="Kembali ke atas">↑</button>
 
     <script>
+        // ==========================================
+        // DATA SISWA & LINK HASIL (GANTI NAMA SESUAI DATA ASLI)
+        // ==========================================
+        const dataSiswa = [
+            { nama: "ZAYN AGRA", link: "https://drive.google.com/file/d/15TpeuNDuf4_OyK7sjfe9Sl0XFSaklYGK/view?usp=sharing" },
+            { nama: "SASIKIRANIA PURWONO", link: "https://drive.google.com/file/d/1_xX32IDSYSp0nktF0U6dVtW7cyyesFlJ/view?usp=drive_link" },
+            { nama: "QIRANA NOVIA RACHMAWATI", link: "https://drive.google.com/file/d/1MJHjoo7jgawVnsg0LW_TlP_YG6CCmg7m/view?usp=drive_link" },
+            { nama: "MARITZA ADZKIYA NIASI", link: "https://drive.google.com/file/d/1a1ksaWiLIjS8xK1aOaRoABVxjTVpJzYG/view?usp=drive_link" },
+            { nama: "LATIFAH INDRASWARI RAMADHANI", link: "https://drive.google.com/file/d/122Cnvr9wECyzyP9M8VlowvMvpCi90_Cf/view?usp=drive_link" },
+            { nama: "KAFKEANOAH ATTALAH ARABESQUE", link: "https://drive.google.com/file/d/1zoGFPaybnQRFgPrVUN6zNzM0Peu_RHrY/view?usp=drive_link" },
+            { nama: "JIHAN MAKAYLA ARWANDARI", link: "https://drive.google.com/file/d/1aEAz69VFQTsy0QJk_e9YXy8M8r7FQxyx/view?usp=drive_link" },
+            { nama: "GHAZI EMYR RAMADHAN SAPUTRO", link: "https://drive.google.com/file/d/16CDWc8SHbzbOJIrtaJ_VO0-FxA_VPZyL/view?usp=drive_link" },
+            { nama: "FATHIYA KHAIRANI PUTRI HASBULLAH", link: "https://drive.google.com/file/d/1qjI5HgPmWKaLNxaATiPF1z9DaE3tGr0E/view?usp=drive_link" },
+            { nama: "FAHREZA ATHARIZZ WIJAYA", link: "https://drive.google.com/file/d/1xq-MS3vuLjtUwOovFHeH_EWccZxf6bXB/view?usp=drive_link" },
+            { nama: "EXCEL APTASANDHI", link: "https://drive.google.com/file/d/1bjok0xfoZbRrH-zyI-TzoynDbJXROIAf/view?usp=drive_link" },
+            { nama: "CHELSEA PUSPA NATHANIA", link: "https://drive.google.com/file/d/1zR8sR6XTuppfn32U61u8vUdGeyst5Tjl/view?usp=drive_link" },
+            { nama: "BILQIS ADELIA PUTRI JAFI", link: "https://drive.google.com/file/d/1wnPsAkiVM5K5TgVJNgHkSGDUoxSqYAHU/view?usp=drive_link" },
+            { nama: "AZZAM ALKHALIFI PRIYANTORO", link: "https://drive.google.com/file/d/1rQl6WJvj2XKAf4SgCBt64sdGKfQ0NC87/view?usp=drive_link" },
+            { nama: "AZQIARA SYUA NAUREEN", link: "https://drive.google.com/file/d/14fB-yXTJ594nfj-znhRh5WNC45VsNCDo/view?usp=drive_link" },
+            { nama: "AMADA HAMIZAN PUTRA ARDHANY", link: "https://drive.google.com/file/d/1OryPtV5WBR0Zsi4GQmIPGwvBeb4BDMLb/view?usp=drive_link" },
+            { nama: "ADHYASTA EL KEANU ORTHO NASUTION", link: "https://drive.google.com/file/d/1OSG7rCMG22yyKhlDIAknuBpLyvLDfuHn/view?usp=drive_link" }
+            // TAMBAHKAN DATA LAINNYA DI SINI DENGAN FORMAT YANG SAMA
+            // { nama: "Nama Lengkap Siswa", link: "Link Google Drive" },
+        ];
+
+        // ==========================================
+        // FUNGSI PENCARIAN
+        // ==========================================
+        function cariHasil() {
+            const inputName = document.getElementById('searchName').value.trim().toLowerCase();
+            const resultContainer = document.getElementById('resultContainer');
+            const errorMessage = document.getElementById('errorMessage');
+            const resultName = document.getElementById('resultName');
+            const downloadLink = document.getElementById('downloadLink');
+
+            // Reset tampilan
+            resultContainer.style.display = 'none';
+            errorMessage.style.display = 'none';
+
+            if (inputName === "") {
+                errorMessage.textContent = "❌ Silakan masukkan nama lengkap terlebih dahulu.";
+                errorMessage.style.display = 'block';
+                return;
+            }
+
+            // Cari data siswa (case-insensitive)
+            const found = dataSiswa.find(siswa => siswa.nama.toLowerCase() === inputName);
+
+            if (found) {
+                // Tampilkan hasil
+                resultName.textContent = found.nama;
+                
+                // Ubah link view menjadi link download langsung (opsional)
+                // Google Drive direct download link biasanya memerlukan konfirmasi, 
+                // jadi kita arahkan ke link view agar aman.
+                downloadLink.href = found.link;
+                
+                resultContainer.style.display = 'block';
+            } else {
+                // Tampilkan error
+                errorMessage.textContent = "❌ Nama tidak ditemukan. Pastikan Anda mengetik nama lengkap dengan benar.";
+                errorMessage.style.display = 'block';
+            }
+        }
+
+        // Memungkinkan pencarian dengan tombol Enter
+        document.getElementById('searchName').addEventListener('keypress', function (e) {
+            if (e.key === 'Enter') {
+                cariHasil();
+            }
+        });
+
         // ===== PDF TABS =====
         function openPdfTab(tabId, btn) {
             document.querySelectorAll('.pdf-wrapper').forEach(wrapper => {
