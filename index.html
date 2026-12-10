@@ -1248,6 +1248,7 @@
                         </div>
                         <div class="result-detail">
                             <p><strong>Nama:</strong> <span id="resultName"></span></p>
+                            <!-- Tombol ini akan diupdate oleh JS -->
                             <a href="#" id="downloadLink" class="download-btn" target="_blank" rel="noopener">
                                 ⬇️ Download Hasil
                             </a>
@@ -1661,7 +1662,7 @@
 
     <script>
         // ==========================================
-        // DATA SISWA & LINK HASIL (GANTI NAMA SESUAI DATA ASLI)
+        // DATA SISWA & LINK HASIL
         // ==========================================
         const dataSiswa = [
             { nama: "ZAYN AGRA", link: "https://drive.google.com/file/d/15TpeuNDuf4_OyK7sjfe9Sl0XFSaklYGK/view?usp=sharing" },
@@ -1681,12 +1682,10 @@
             { nama: "AZQIARA SYUA NAUREEN", link: "https://drive.google.com/file/d/14fB-yXTJ594nfj-znhRh5WNC45VsNCDo/view?usp=drive_link" },
             { nama: "AMADA HAMIZAN PUTRA ARDHANY", link: "https://drive.google.com/file/d/1OryPtV5WBR0Zsi4GQmIPGwvBeb4BDMLb/view?usp=drive_link" },
             { nama: "ADHYASTA EL KEANU ORTHO NASUTION", link: "https://drive.google.com/file/d/1OSG7rCMG22yyKhlDIAknuBpLyvLDfuHn/view?usp=drive_link" }
-            // TAMBAHKAN DATA LAINNYA DI SINI DENGAN FORMAT YANG SAMA
-            // { nama: "Nama Lengkap Siswa", link: "Link Google Drive" },
         ];
 
         // ==========================================
-        // FUNGSI PENCARIAN
+        // FUNGSI PENCARIAN & PERBAIKAN LINK DOWNLOAD
         // ==========================================
         function cariHasil() {
             const inputName = document.getElementById('searchName').value.trim().toLowerCase();
@@ -1709,13 +1708,21 @@
             const found = dataSiswa.find(siswa => siswa.nama.toLowerCase() === inputName);
 
             if (found) {
-                // Tampilkan hasil
+                // Tampilkan nama
                 resultName.textContent = found.nama;
                 
-                // Ubah link view menjadi link download langsung (opsional)
-                // Google Drive direct download link biasanya memerlukan konfirmasi, 
-                // jadi kita arahkan ke link view agar aman.
-                downloadLink.href = found.link;
+                // --- PERBAIKAN LINK GOOGLE DRIVE ---
+                // Ekstrak ID file dari link view (contoh: https://drive.google.com/file/d/ID_FILE/view...)
+                const fileIdMatch = found.link.match(/\/d\/([a-zA-Z0-9_-]+)/);
+                
+                if (fileIdMatch && fileIdMatch[1]) {
+                    const fileId = fileIdMatch[1];
+                    // Ubah menjadi link direct download
+                    downloadLink.href = `https://drive.google.com/uc?export=download&id=${fileId}`;
+                } else {
+                    // Fallback jika format link tidak dikenal
+                    downloadLink.href = found.link;
+                }
                 
                 resultContainer.style.display = 'block';
             } else {
